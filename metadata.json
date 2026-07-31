@@ -1,0 +1,6 @@
+{
+  "name": "Harvest ERP",
+  "description": "Food Industry Manufacturing ERP System with real-time analytics, inventory management, production tracking, and recipe BOM.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
