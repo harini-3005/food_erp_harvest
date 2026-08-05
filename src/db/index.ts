@@ -1,10 +1,22 @@
+import * as dotenv from 'dotenv';
+dotenv.config();
+
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { Pool } from 'pg';
 import { getTableName } from 'drizzle-orm';
 import * as schema from './schema.ts';
 
 export const createPool = () => {
-  const dbUrl = process.env.DATABASE_URL;
+  let dbUrl = process.env.DATABASE_URL;
+  if (!dbUrl && process.env.SQL_USER && process.env.SQL_DB_NAME) {
+    const user = process.env.SQL_USER || 'postgres';
+    const password = encodeURIComponent(process.env.SQL_PASSWORD || 'postgres');
+    const host = process.env.SQL_HOST || 'localhost';
+    const port = process.env.SQL_PORT || '5432';
+    const dbName = process.env.SQL_DB_NAME || 'food_erp';
+    dbUrl = `postgresql://${user}:${password}@${host}:${port}/${dbName}`;
+  }
+
   if (dbUrl) {
     const isDisableOrSocket = dbUrl.includes('sslmode=disable') || dbUrl.includes('/cloudsql/') || dbUrl.includes('localhost') || dbUrl.includes('127.0.0.1');
     const isRequire = dbUrl.includes('sslmode=require') || dbUrl.includes('ssl=true') || process.env.PGSSL === 'true';
@@ -21,15 +33,25 @@ export const createPool = () => {
     host: process.env.SQL_HOST || process.env.PGHOST || 'localhost',
     user: process.env.SQL_USER || process.env.PGUSER || 'postgres',
     password: process.env.SQL_PASSWORD || process.env.PGPASSWORD || '',
-    database: process.env.SQL_DB_NAME || process.env.PGDATABASE || 'postgres',
+    database: process.env.SQL_DB_NAME || process.env.PGDATABASE || 'food_erp',
     port: process.env.SQL_PORT ? Number(process.env.SQL_PORT) : 5432,
-    connectionTimeoutMillis: 1000,
+    connectionTimeoutMillis: 5000,
   });
 };
 
 const pool = createPool();
 
-pool.on('error', () => {
+// Verify connection on startup and log status
+pool.query('SELECT 1')
+  .then(() => {
+    console.log(`[DB SUCCESS] Connected to PostgreSQL database "${process.env.SQL_DB_NAME || 'food_erp'}" successfully.`);
+  })
+  .catch((err) => {
+    console.warn(`[DB NOTICE] PostgreSQL database connection offline or failed: ${err.message}.`);
+    console.warn(`[DB NOTICE] Operations will fallback to in-memory store for UI preview.`);
+  });
+
+pool.on('error', (err) => {
   // Silence unhandled connection pool errors when Postgres is offline
 });
 

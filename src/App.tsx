@@ -376,7 +376,7 @@ export default function App() {
               primary="Export as CSV"
               secondary="Comma-separated values (.csv)"
               slotProps={{
-                primary: { variant: "body2", fontWeight: 600 },
+                primary: { variant: "body2", sx: { fontWeight: 600 } },
                 secondary: { variant: "caption" },
               }}
             />
@@ -395,7 +395,7 @@ export default function App() {
               primary="Export as Excel"
               secondary="Formatted spreadsheet (.xls)"
               slotProps={{
-                primary: { variant: "body2", fontWeight: 600 },
+                primary: { variant: "body2", sx: { fontWeight: 600 } },
                 secondary: { variant: "caption" },
               }}
             />
@@ -415,7 +415,7 @@ export default function App() {
               primary="Export as PDF"
               secondary="Printable document report (.pdf)"
               slotProps={{
-                primary: { variant: "body2", fontWeight: 600 },
+                primary: { variant: "body2", sx: { fontWeight: 600 } },
                 secondary: { variant: "caption" },
               }}
             />
@@ -435,7 +435,7 @@ export default function App() {
               primary="Print Document"
               secondary="Open system print dialog"
               slotProps={{
-                primary: { variant: "body2", fontWeight: 600 },
+                primary: { variant: "body2", sx: { fontWeight: 600 } },
                 secondary: { variant: "caption" },
               }}
             />
@@ -697,21 +697,21 @@ export default function App() {
             "& .MuiDrawer-paper": {
               width: 256,
               boxSizing: "border-box",
-              background: "linear-gradient(180deg, #0A192F 0%, #0F172A 55%, #0B132B 100%)",
+              background: "linear-gradient(180deg, #1F2E6C 0%, #16214D 55%, #0F1738 100%)",
               color: "#FFFFFF",
-              borderRight: "1px solid rgba(96, 165, 250, 0.22)",
-              boxShadow: "4px 0 28px rgba(10, 25, 47, 0.35)",
+              borderRight: "1px solid rgba(208, 165, 29, 0.28)",
+              boxShadow: "4px 0 28px rgba(31, 46, 108, 0.35)",
             },
           }}
         >
           <Box sx={{ p: 3, pb: 1, display: "flex", alignItems: "center", gap: 1.5 }}>
             <Box sx={{ 
-              bgcolor: "#2563EB", 
+              bgcolor: "#D0A51D", 
               p: 1.1, 
               borderRadius: 2, 
               display: "flex", 
               alignItems: "center",
-              boxShadow: "0 4px 14px rgba(37, 99, 235, 0.45)",
+              boxShadow: "0 4px 14px rgba(208, 165, 29, 0.45)",
               border: "1px solid rgba(255, 255, 255, 0.25)"
             }}>
               <TrendIcon sx={{ color: "#FFFFFF", fontSize: 22 }} />
@@ -720,7 +720,7 @@ export default function App() {
               <Typography variant="h6" sx={{ fontWeight: 800, color: "#FFFFFF", letterSpacing: "0.01em", lineHeight: 1.1, fontSize: "1.05rem" }}>
                 Harvest ERP
               </Typography>
-              <Typography variant="caption" sx={{ color: "#60A5FA", fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase" }}>
+              <Typography variant="caption" sx={{ color: "#FAD707", fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase" }}>
                 Food Production
               </Typography>
             </Box>
@@ -738,20 +738,20 @@ export default function App() {
                   color: "#FFFFFF",
                   fontSize: "0.8rem",
                   fontWeight: 600,
-                  bgcolor: "rgba(37, 99, 235, 0.16)",
+                  bgcolor: "rgba(208, 165, 29, 0.16)",
                   borderRadius: 1.5,
                   boxShadow: "0 2px 8px rgba(0,0,0,0.15)",
                   "& .MuiOutlinedInput-notchedOutline": {
-                    borderColor: "rgba(96, 165, 250, 0.35)",
+                    borderColor: "rgba(250, 215, 7, 0.35)",
                   },
                   "&:hover .MuiOutlinedInput-notchedOutline": {
-                    borderColor: "#60A5FA",
+                    borderColor: "#FAD707",
                   },
                   "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
-                    borderColor: "#60A5FA",
+                    borderColor: "#FAD707",
                   },
                   "& .MuiSvgIcon-root": {
-                    color: "#93C5FD",
+                    color: "#FAD707",
                   }
                 }}
               >
@@ -761,7 +761,7 @@ export default function App() {
               </Select>
             </FormControl>
           </Box>
-          <Divider sx={{ bgcolor: "rgba(96, 165, 250, 0.15)" }} />
+          <Divider sx={{ bgcolor: "rgba(250, 215, 7, 0.15)" }} />
           
           <List sx={{ px: 1.5, py: 1.5 }}>
             {[
@@ -795,23 +795,23 @@ export default function App() {
                       display: "flex",
                       alignItems: "center",
                       transition: "all 0.18s ease",
-                      borderLeft: isSelected ? "4px solid #60A5FA" : "4px solid transparent",
+                      borderLeft: isSelected ? "4px solid #FAD707" : "4px solid transparent",
                       "&.Mui-selected": {
-                        background: "linear-gradient(90deg, #2563EB 0%, #1D4ED8 100%)",
+                        background: "linear-gradient(90deg, #D0A51D 0%, #9A653C 100%)",
                         color: "#FFFFFF",
-                        boxShadow: "0 4px 14px rgba(37, 99, 235, 0.45)",
+                        boxShadow: "0 4px 14px rgba(208, 165, 29, 0.45)",
                         "& .MuiListItemIcon-root": { color: "#FFFFFF" },
-                        "&:hover": { background: "linear-gradient(90deg, #1D4ED8 0%, #1E40AF 100%)" },
+                        "&:hover": { background: "linear-gradient(90deg, #9A653C 0%, #734A27 100%)" },
                       },
                       "& .MuiListItemIcon-root": {
-                        color: isSelected ? "#FFFFFF" : "#93C5FD",
+                        color: isSelected ? "#FFFFFF" : "#FAD707",
                         minWidth: 36,
                         display: "flex",
                         alignItems: "center",
                         transition: "color 0.18s ease",
                       },
                       "&:hover": { 
-                        bgcolor: "rgba(96, 165, 250, 0.14)",
+                        bgcolor: "rgba(250, 215, 7, 0.14)",
                         transform: "translateX(2px)",
                         "& .MuiListItemIcon-root": { color: "#FFFFFF" },
                       },
@@ -825,7 +825,7 @@ export default function App() {
                           sx={{
                             fontSize: "0.875rem",
                             fontWeight: isSelected ? 700 : 600,
-                            color: isSelected ? "#FFFFFF" : "#F1F5F9",
+                            color: isSelected ? "#FFFFFF" : "#FAFAF9",
                             letterSpacing: "0.01em",
                             lineHeight: 1,
                             whiteSpace: "nowrap",
@@ -851,12 +851,12 @@ export default function App() {
               gap: 1.5, 
               p: 1.5, 
               borderRadius: 2, 
-              bgcolor: "rgba(15, 23, 42, 0.8)",
-              border: "1px solid rgba(96, 165, 250, 0.25)",
+              bgcolor: "rgba(20, 30, 71, 0.8)",
+              border: "1px solid rgba(250, 215, 7, 0.25)",
               boxShadow: "0 4px 12px rgba(0, 0, 0, 0.25)"
             }}>
               <Box sx={{ position: "relative" }}>
-                <Box sx={{ width: 38, height: 38, borderRadius: "50%", bgcolor: "#2563EB", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, color: "#FFFFFF", fontSize: "0.9rem", boxShadow: "0 2px 8px rgba(37, 99, 235, 0.4)" }}>
+                <Box sx={{ width: 38, height: 38, borderRadius: "50%", bgcolor: "#D0A51D", display: "flex", alignItems: "center", justifyContent: "center", fontWeight: 800, color: "#FFFFFF", fontSize: "0.9rem", boxShadow: "0 2px 8px rgba(208, 165, 29, 0.4)" }}>
                   AO
                 </Box>
                 <Box sx={{ 
@@ -867,12 +867,12 @@ export default function App() {
                   height: 10, 
                   borderRadius: "50%", 
                   bgcolor: "#10B981", 
-                  border: "2px solid #0F172A" 
+                  border: "2px solid #1F2E6C" 
                 }} />
               </Box>
               <Box sx={{ overflow: "hidden" }}>
                 <Typography variant="body2" sx={{ fontWeight: 700, color: "#FFFFFF", fontSize: "0.825rem" }}>Admin Operator</Typography>
-                <Typography variant="caption" sx={{ color: "#93C5FD", display: "block", textOverflow: "ellipsis", overflow: "hidden", fontWeight: 500, fontSize: "0.72rem" }}>admin@harvest.com</Typography>
+                <Typography variant="caption" sx={{ color: "#FAD707", display: "block", textOverflow: "ellipsis", overflow: "hidden", fontWeight: 500, fontSize: "0.72rem" }}>admin@harvest.com</Typography>
               </Box>
             </Box>
           </Box>
@@ -935,7 +935,7 @@ export default function App() {
                   <Grid container spacing={2}>
                     {/* Stat Cards */}
                     <Grid item xs={12} sm={6} md={3}>
-                      <Card sx={{ borderLeft: "4px solid #0284C7" }}>
+                      <Card sx={{ borderLeft: "4px solid #D0A51D" }}>
                         <CardContent sx={{ p: 2, "&:last-child": { pb: 2 } }}>
                           <Typography color="textSecondary" variant="subtitle2" sx={{ fontWeight: 700, fontSize: "0.6875rem", textTransform: "uppercase", tracking: 0.5 }}>TODAY'S PRODUCTION</Typography>
                           <Typography variant="h2" sx={{ fontWeight: 800, mt: 0.5 }}>{stats.totalProductionToday || 2450} <Typography variant="caption" color="textSecondary">kg/L</Typography></Typography>
@@ -996,15 +996,15 @@ export default function App() {
                             <AreaChart data={stats.productionTrend}>
                               <defs>
                                 <linearGradient id="colorProd" x1="0" y1="0" x2="0" y2="1">
-                                  <stop offset="5%" stopColor="#0284C7" stopOpacity={0.8}/>
-                                  <stop offset="95%" stopColor="#0284C7" stopOpacity={0}/>
+                                  <stop offset="5%" stopColor="#D0A51D" stopOpacity={0.8}/>
+                                  <stop offset="95%" stopColor="#D0A51D" stopOpacity={0}/>
                                 </linearGradient>
                               </defs>
                               <CartesianGrid strokeDasharray="3 3" vertical={false} />
                               <XAxis dataKey="date" />
                               <YAxis />
                               <ChartTooltip />
-                              <Area type="monotone" dataKey="quantity" stroke="#0284C7" fillOpacity={1} fill="url(#colorProd)" name="Output (kg/L)" />
+                              <Area type="monotone" dataKey="quantity" stroke="#D0A51D" fillOpacity={1} fill="url(#colorProd)" name="Output (kg/L)" />
                             </AreaChart>
                           </ResponsiveContainer>
                         </Box>
@@ -1056,7 +1056,7 @@ export default function App() {
                         ) : (
                           <List dense sx={{ p: 0 }}>
                             {stats.lowStock?.map((item: any) => (
-                              <ListItem key={item.id} sx={{ px: 0, py: 1, borderBottom: "1px solid #F1F5F9" }}>
+                              <ListItem key={item.id} sx={{ px: 0, py: 1, borderBottom: "1px solid #EFECE3" }}>
                                 <ListItemText 
                                   primary={<Typography sx={{ fontWeight: 600, fontSize: "0.8125rem" }}>{item.name}</Typography>} 
                                   secondary={<Typography variant="caption" sx={{ fontSize: "0.75rem" }}>{`Current Stock: ${item.currentStock} ${item.unit} | Min: ${item.minStock} ${item.unit}`}</Typography>} 
@@ -1072,7 +1072,7 @@ export default function App() {
                         <Typography variant="h3" sx={{ mb: 1, fontSize: "0.9375rem" }}>Plant Activity Notifications</Typography>
                         <List dense sx={{ p: 0 }}>
                           {stats.notifications?.map((n: any) => (
-                            <ListItem key={n.id} sx={{ px: 0, py: 1, borderBottom: "1px solid #F1F5F9", flexDirection: "column", alignItems: "flex-start" }}>
+                            <ListItem key={n.id} sx={{ px: 0, py: 1, borderBottom: "1px solid #EFECE3", flexDirection: "column", alignItems: "flex-start" }}>
                               <Box sx={{ display: "flex", justifyContent: "space-between", width: "100%", mb: 0.25 }}>
                                 <Typography variant="subtitle1" sx={{ fontWeight: 700, fontSize: "0.8125rem", color: n.type === "Alert" ? "error.main" : "text.primary" }}>{n.title}</Typography>
                                 {!n.read && (
@@ -1165,7 +1165,7 @@ export default function App() {
                     <Grid container spacing={3} sx={{ mb: 3 }}>
                       {/* Interactive Clock-In Panel */}
                       <Grid item xs={12} md={5}>
-                        <Paper sx={{ p: 3, borderTop: "4px solid #0284C7" }}>
+                        <Paper sx={{ p: 3, borderTop: "4px solid #D0A51D" }}>
                           <Typography variant="h3" sx={{ mb: 2, fontSize: "1.1rem", display: "flex", alignItems: "center", gap: 1 }}>
                             <ClockIcon color="primary" /> Daily Clock In / Clock Out Terminal
                           </Typography>
@@ -1251,7 +1251,7 @@ export default function App() {
                             </Card>
                           </Grid>
                           <Grid item xs={12} sm={6}>
-                            <Card sx={{ borderLeft: "4px solid #0284C7" }}>
+                            <Card sx={{ borderLeft: "4px solid #D0A51D" }}>
                               <CardContent sx={{ p: 2 }}>
                                 <Typography color="textSecondary" variant="subtitle2" sx={{ fontWeight: 700, fontSize: "0.75rem" }}>TOTAL SHIFTS TODAY</Typography>
                                 <Typography variant="h3" sx={{ fontWeight: 800, mt: 0.5 }}>
@@ -2418,7 +2418,7 @@ export default function App() {
                           <Button variant="contained" color="secondary" size="small" startIcon={<AddIcon />} onClick={() => openAddModal("machine")}>Add Machine Unit</Button>
                           <List sx={{ mt: 2 }}>
                             {machines.map(m => (
-                              <ListItem key={m.id} sx={{ borderBottom: "1px solid #F1F5F9" }}>
+                              <ListItem key={m.id} sx={{ borderBottom: "1px solid #EFECE3" }}>
                                 <ListItemText primary={m.name} secondary={`Code: ${m.code}`} />
                                 <Box sx={{ display: "flex", alignItems: "center", gap: 1, mr: 1 }}>
                                   <Button 
@@ -2470,15 +2470,15 @@ export default function App() {
                         <Paper sx={{ p: 3, mb: 3 }}>
                           <Typography variant="h3" sx={{ mb: 2, fontSize: "1.1rem" }}>Authorized Users & System Roles</Typography>
                           <List>
-                            <ListItem sx={{ borderBottom: "1px solid #F1F5F9" }}>
+                            <ListItem sx={{ borderBottom: "1px solid #EFECE3" }}>
                               <ListItemText primary="Admin Operator" secondary="admin@harvest.com" />
                               <Chip label="Admin" size="small" color="primary" />
                             </ListItem>
-                            <ListItem sx={{ borderBottom: "1px solid #F1F5F9" }}>
+                            <ListItem sx={{ borderBottom: "1px solid #EFECE3" }}>
                               <ListItemText primary="David Miller" secondary="david.miller@harvest.com" />
                               <Chip label="Production Manager" size="small" color="secondary" />
                             </ListItem>
-                            <ListItem sx={{ borderBottom: "1px solid #F1F5F9" }}>
+                            <ListItem sx={{ borderBottom: "1px solid #EFECE3" }}>
                               <ListItemText primary="Sarah Connor" secondary="sarah.connor@harvest.com" />
                               <Chip label="Quality Control" size="small" color="info" />
                             </ListItem>

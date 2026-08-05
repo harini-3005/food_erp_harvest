@@ -310,7 +310,7 @@ export const GoogleTranslateToggle: React.FC = () => {
             slotProps={{
               primary: {
                 variant: "body2",
-                fontWeight: currentLang === "en" ? 700 : 600,
+                sx: { fontWeight: currentLang === "en" ? 700 : 600 },
               },
               secondary: { variant: "caption" },
             }}

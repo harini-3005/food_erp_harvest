@@ -24,7 +24,7 @@ export const employees = pgTable("employees", {
   role: text("role").notNull().default("Employee"),
   shift: text("shift").notNull().default("Day"), // Day, Night, Evening
   status: text("status").notNull().default("Active"), // Active, Terminated, On Leave
-  joiningDate: date("joining_date").notNull(),
+  joiningDate: text("joining_date").notNull(),
   address: text("address"),
 });
 
@@ -32,7 +32,7 @@ export const employees = pgTable("employees", {
 export const attendance = pgTable("attendance", {
   id: serial("id").primaryKey(),
   employeeId: integer("employee_id").references(() => employees.id, { onDelete: "cascade" }).notNull(),
-  date: date("date").notNull(),
+  date: text("date").notNull(),
   checkIn: text("check_in").notNull(),
   checkOut: text("check_out"),
   totalHours: doublePrecision("total_hours").default(0.0),
@@ -79,7 +79,7 @@ export const inventory = pgTable("inventory", {
   warehouseId: integer("warehouse_id").references(() => warehouses.id, { onDelete: "cascade" }).notNull(),
   batchNumber: text("batch_number").notNull(),
   lotNumber: text("lot_number").notNull(),
-  expiryDate: date("expiry_date").notNull(),
+  expiryDate: text("expiry_date").notNull(),
   quantity: doublePrecision("quantity").notNull().default(0.0),
   costPrice: doublePrecision("cost_price").notNull().default(0.0),
   writeOffReason: text("write_off_reason"), // If damaged, write off reason
@@ -144,8 +144,8 @@ export const orders = pgTable("orders", {
   orderNumber: text("order_number").notNull().unique(),
   status: text("status").notNull().default("Pending"), // Pending, Processing, Dispatched, Delivered, Cancelled
   totalAmount: doublePrecision("total_amount").notNull().default(0.0),
-  orderDate: date("order_date").notNull(),
-  deliveryDate: date("delivery_date"),
+  orderDate: text("order_date").notNull(),
+  deliveryDate: text("delivery_date"),
 });
 
 // 13. Invoices table
@@ -167,7 +167,7 @@ export const payments = pgTable("payments", {
   orderId: integer("order_id").references(() => orders.id, { onDelete: "cascade" }),
   amount: doublePrecision("amount").notNull(),
   paymentMethod: text("payment_method").notNull(), // Cash, Bank Transfer, UPI, Credit Card
-  paymentDate: date("payment_date").notNull(),
+  paymentDate: text("payment_date").notNull(),
   type: text("type").notNull(), // Receipt (from customer), Disbursement (to supplier)
 });
 
@@ -181,8 +181,8 @@ export const purchaseOrders = pgTable("purchase_orders", {
   unitPrice: doublePrecision("unit_price").notNull(),
   totalAmount: doublePrecision("total_amount").notNull(),
   status: text("status").notNull().default("Pending"), // Pending, Approved, Received, Cancelled
-  orderDate: date("order_date").notNull(),
-  deliveryDate: date("delivery_date"),
+  orderDate: text("order_date").notNull(),
+  deliveryDate: text("delivery_date"),
 });
 
 // 15. Machines table
@@ -199,8 +199,8 @@ export const productionPlans = pgTable("production_plans", {
   productId: integer("product_id").references(() => products.id, { onDelete: "cascade" }).notNull(),
   planNumber: text("plan_number").notNull().unique(),
   quantityPlanned: doublePrecision("quantity_planned").notNull(),
-  startDate: date("start_date").notNull(),
-  endDate: date("end_date").notNull(),
+  startDate: text("start_date").notNull(),
+  endDate: text("end_date").notNull(),
   status: text("status").notNull().default("Pending"), // Pending, Running, Completed, Cancelled
 });
 

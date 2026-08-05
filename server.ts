@@ -1,3 +1,6 @@
+import * as dotenv from "dotenv";
+dotenv.config();
+
 import express from "express";
 import path from "path";
 import { db } from "./src/db/index.ts";
@@ -12,7 +15,56 @@ async function startServer() {
   // Middleware
   app.use(express.json());
 
-  // Development / Demo bypass middleware helper:
+  // Auto-seed initial sample data into database if empty
+  async function seedInitialDataIfNeeded() {
+    try {
+      const existingWarehouses = await db.select().from(schema.warehouses);
+      if (existingWarehouses.length === 0) {
+        console.log("[DB SEED] Seeding initial database tables...");
+        await db.insert(schema.warehouses).values([
+          { name: "Raw Material Store A", location: "Sector 4, Building 1", capacity: 500.0 },
+          { name: "Cold Storage B", location: "Sector 4, Annex 2", capacity: 200.0 },
+          { name: "Finished Goods Warehouse C", location: "Sector 5, Building 2", capacity: 600.0 }
+        ]);
+
+        await db.insert(schema.rawMaterials).values([
+          { name: "Organic Wheat Flour", code: "RM-WFL-001", unit: "kg", minStock: 1000, currentStock: 3500, pricePerUnit: 1.20, openingStock: 1000, reorderLevel: 1200 },
+          { name: "Refined White Sugar", code: "RM-SUG-002", unit: "kg", minStock: 500, currentStock: 1800, pricePerUnit: 0.85, openingStock: 500, reorderLevel: 600 },
+          { name: "Pasteurized Whole Milk", code: "RM-MLK-003", unit: "Liters", minStock: 300, currentStock: 1200, pricePerUnit: 1.50, openingStock: 300, reorderLevel: 400 }
+        ]);
+
+        await db.insert(schema.products).values([
+          { name: "Premium Chocolate Cookies", sku: "FP-CC-101", barcode: "890123456001", sellingPrice: 5.50, gstPercent: 18.0, description: "Rich chocolate chip cookies", currentStock: 1200.0, openingStock: 1000.0, minStock: 200.0, reorderLevel: 300.0, unit: "packs" },
+          { name: "Fresh Pasteurized Whole Milk 1L", sku: "FP-WM-202", barcode: "890123456002", sellingPrice: 3.20, gstPercent: 5.0, description: "100% farm-fresh pasteurized organic milk.", currentStock: 850.0, openingStock: 500.0, minStock: 100.0, reorderLevel: 200.0, unit: "bottles" }
+        ]);
+
+        await db.insert(schema.employees).values([
+          { name: "David Miller", email: "david.miller@harvest.com", phone: "9876543210", department: "Production", designation: "Production Manager", salary: 8500, role: "Production Manager", shift: "Day", status: "Active", joiningDate: "2025-01-15", address: "123 Factory Lane" },
+          { name: "Sarah Connor", email: "sarah.connor@harvest.com", phone: "9876543211", department: "Quality", designation: "Quality Analyst", salary: 6200, role: "Quality Control", shift: "Day", status: "Active", joiningDate: "2025-03-10", address: "45 Quality Road" }
+        ]);
+
+        await db.insert(schema.suppliers).values([
+          { name: "Golden Grains Flour Co", contactPerson: "George Geller", email: "sales@goldengrains.com", phone: "1234567890", address: "1 Flour Mills, Chicago", rating: 4.8, outstanding: 15000.00 }
+        ]);
+
+        await db.insert(schema.customers).values([
+          { name: "HyperMarket Superstores", email: "purchasing@hypermarket.com", phone: "5551234567", address: "45 Retail Plaza, New York", creditLimit: 250000.0, outstanding: 45000.0, gst: "27AAAAA1111A1Z1" }
+        ]);
+
+        await db.insert(schema.machines).values([
+          { name: "Industrial Batch Mixer 1000", code: "MCH-MIX-01", status: "Operational" },
+          { name: "Pasteurizer Unit 03", code: "MCH-PST-03", status: "Operational" },
+          { name: "Automated Packer & Sealer", code: "MCH-PKG-02", status: "Operational" },
+          { name: "High-Temp Convection Oven 05", code: "MCH-OVN-05", status: "Maintenance" }
+        ]);
+        console.log("[DB SEED] Initial database seeding completed successfully.");
+      }
+    } catch (err: any) {
+      console.warn("[DB SEED NOTICE] Auto-seed check finished:", err.message);
+    }
+  }
+
+  seedInitialDataIfNeeded();
   // If no auth header is provided, we attach a default Admin user so that the ERP is immediately usable
   const optionalAuth = async (req: express.Request, res: express.Response, next: express.NextFunction) => {
     const authHeader = req.headers.authorization;
